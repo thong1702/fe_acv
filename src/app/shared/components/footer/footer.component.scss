@@ -28,8 +28,8 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.6fr 1fr 1.2fr 1fr;
-      gap: 40px;
+      grid-template-columns: 1.5fr 0.9fr 1.6fr 1fr;
+      gap: 36px;
       @media (max-width: 1024px) {
         grid-template-columns: 1fr 1fr;
       }
@@ -190,42 +190,32 @@
     }
 
     .contact-html {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       color: rgba(255, 255, 255, 0.7);
-      font-size: 0.85rem;
-      line-height: 1.6;
 
-      ::ng-deep {
-        *, p, span, div, pre, code, strong, a {
-          font-family: var(--font-primary) !important;
-          background: transparent !important;
-          background-color: transparent !important;
-          color: inherit;
-        }
-
-        pre, code {
-          white-space: normal !important;
-          padding: 0 !important;
-          margin: 0 !important;
-          border: none !important;
-          font-family: var(--font-primary) !important;
-          font-size: 0.85rem !important;
-        }
-
-        p {
-          margin-bottom: 8px;
-          color: rgba(255, 255, 255, 0.7);
-          font-size: 0.85rem;
-          line-height: 1.6;
-        }
-
-        strong {
-          color: rgba(255, 255, 255, 0.95);
-          font-weight: 700;
-        }
+      p {
+        margin: 0;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.7);
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
 
         svg {
-          vertical-align: -2px;
-          margin-right: 6px;
+          flex-shrink: 0;
+          margin-top: 3px;
+        }
+
+        span {
+          flex: 1;
+
+          strong {
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 700;
+          }
         }
       }
     }

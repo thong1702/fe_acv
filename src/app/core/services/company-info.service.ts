@@ -29,7 +29,7 @@ export class CompanyInfoService {
     contactInfo: `
       <p>📍 <strong>Trụ sở chính:</strong> Tầng 9, Tòa nhà 3D Center, Số 3 Phố Duy Tân, Phường Dịch Vọng Hậu, Quận Cầu Giấy, TP. Hà Nội</p>
       <p>📍 <strong>Văn phòng GD:</strong> Tầng 7, Tòa nhà Hoa Đăng, 290 Nguyễn Trãi, Phường Đại Mỗ, Quận Nam Từ Liêm, TP. Hà Nội</p>
-      <p>📞 <strong>Hotline:</strong> 0986.882.868</p>
+      <p>📞 <strong>Hotline:</strong> 0986.882.868<br>092.313.9999</p>
       <p>✉️ <strong>Email:</strong> acvvaluation@gmail.com | info@acv.vn</p>
     `
   };

@@ -14,23 +14,22 @@
       <div class="network-map-visual">
         <div class="map-graphic-container">
           <img src="/vietnam-map.png" alt="Bản đồ mạng lưới ACV toàn quốc" class="vietnam-map-img">
-          
+
           <!-- Interactive Animated Location Pins Overlay (Hiển thị đầy đủ 7 địa điểm bằng SVG Pin Icon) -->
           <div class="map-pins-overlay">
             @for (loc of networkLocations; track loc.id; let i = $index) {
-              <div 
-                class="pin-marker node-pin-{{ i }}" 
-                [class.active]="selectedNetworkIndex === i" 
-                (click)="selectLocation(i)" 
-                [title]="loc.name">
-                <div class="pin-pulse"></div>
-                <div class="pin-icon-wrap">
-                  <svg width="14" height="17" viewBox="0 0 24 28" class="pin-svg">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 16 12 16s12-7 12-16c0-6.63-5.37-12-12-12zm0 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z" class="pin-path" stroke="#ffffff" stroke-width="1.5"/>
-                  </svg>
-                </div>
-                <span class="pin-tooltip">{{ loc.city }} - {{ loc.name }}</span>
+            <div class="pin-marker node-pin-{{ i }}" [class.active]="selectedNetworkIndex === i"
+              (click)="selectLocation(i)" [title]="loc.name">
+              <div class="pin-pulse"></div>
+              <div class="pin-icon-wrap">
+                <svg width="14" height="17" viewBox="0 0 24 28" class="pin-svg">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 9 12 16 12 16s12-7 12-16c0-6.63-5.37-12-12-12zm0 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"
+                    class="pin-path" stroke="#ffffff" stroke-width="1.5" />
+                </svg>
               </div>
+              <span class="pin-tooltip">{{ loc.city }} - {{ loc.name }}</span>
+            </div>
             }
           </div>
         </div>
@@ -39,17 +38,18 @@
       <!-- Right: Interactive Content & Office Slider -->
       <div class="network-content">
         <p class="network-desc">
-          Công ty TNHH Tư vấn và Định giá ACV với hệ thống rộng khắp cả nước sẽ 
-          đáp ứng kịp thời nhu cầu thẩm định giá tài sản của quý khách hàng, quý đối tác.
+          Công ty TNHH Tư vấn và Định giá ACV với hệ thống rộng khắp cả nước sẽ
+          đáp ứng kịp thời nhu cầu thẩm định giá tài sản của quý khách hàng.
         </p>
 
         <!-- Location Search Dropdown -->
         <div class="location-select-wrapper">
-          <select class="location-select" [value]="selectedNetworkIndex" (change)="selectLocation($any($event.target).value)">
+          <select class="location-select" [value]="selectedNetworkIndex"
+            (change)="selectLocation($any($event.target).value)">
             @for (loc of networkLocations; track loc.id; let i = $index) {
-              <option [value]="i">
-                📍 {{ loc.city }} - {{ loc.name }}
-              </option>
+            <option [value]="i">
+              📍 {{ loc.city }} - {{ loc.name }}
+            </option>
             }
           </select>
           <span class="select-arrow">∨</span>
@@ -84,12 +84,9 @@
         <!-- Pagination Dots -->
         <div class="slider-pagination-dots">
           @for (loc of networkLocations; track loc.id; let i = $index) {
-            <button 
-              class="dot-item" 
-              [class.active]="i === selectedNetworkIndex"
-              (click)="selectLocation(i)"
-              [title]="loc.name">
-            </button>
+          <button class="dot-item" [class.active]="i === selectedNetworkIndex" (click)="selectLocation(i)"
+            [title]="loc.name">
+          </button>
           }
         </div>
       </div>
