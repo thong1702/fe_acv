@@ -15,7 +15,8 @@ import {ConfirmDialogService} from '../../../core/services/confirm-dialog.servic
   selector: 'app-post-management',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, FormsModule, RichTextEditorComponent, PaginationComponent],
-  templateUrl: './post-management.component.html'
+  templateUrl: './post-management.component.html',
+  styleUrl: './post-management.component.scss'
 })
 export class PostManagementComponent implements OnInit {
   private postService = inject(PostService);
@@ -39,6 +40,8 @@ export class PostManagementComponent implements OnInit {
   loading = false;
   showForm = false;
   uploadingImage = false;
+  uploadingSubImages = false;
+  subImages: string[] = [];
   editPostId: number | null = null;
 
   postForm = this.fb.group({
@@ -113,17 +116,19 @@ export class PostManagementComponent implements OnInit {
     this.showForm = true;
     if (post) {
       this.editPostId = post.id || null;
+      this.subImages = post.subImages ? [...post.subImages] : [];
       this.postForm.patchValue({
         title: post.title,
         slug: post.slug,
         categoryId: post.category?.id?.toString() || '',
         status: post.status,
-        thumbnail: post.thumbnail,
+        thumbnail: post.thumbnail || post.thumbnailUrl || '',
         summary: post.summary,
         content: post.content
       });
     } else {
       this.editPostId = null;
+      this.subImages = [];
       this.postForm.reset({
         title: '',
         slug: '',
@@ -139,6 +144,7 @@ export class PostManagementComponent implements OnInit {
   closeForm(): void {
     this.showForm = false;
     this.editPostId = null;
+    this.subImages = [];
   }
 
   onTitleChange(): void {
@@ -165,6 +171,49 @@ export class PostManagementComponent implements OnInit {
         }
       });
     }
+  }
+
+  removeThumbnail(): void {
+    this.postForm.patchValue({ thumbnail: '' });
+  }
+
+  onSubImagesSelected(event: any): void {
+    const files: FileList = event.target.files;
+    if (!files || files.length === 0) return;
+
+    this.uploadingSubImages = true;
+    let completed = 0;
+    const total = files.length;
+
+    Array.from(files).forEach(file => {
+      this.postService.uploadImage(file).subscribe({
+        next: (res) => {
+          if (res?.url) {
+            this.subImages.push(res.url);
+          }
+          completed++;
+          if (completed === total) {
+            this.uploadingSubImages = false;
+            this.toastService.success(`Đã tải lên ${total} ảnh phụ.`);
+          }
+        },
+        error: (err) => {
+          completed++;
+          if (completed === total) {
+            this.uploadingSubImages = false;
+          }
+          this.toastService.error(`Lỗi tải ảnh "${file.name}".`);
+          console.error(err);
+        }
+      });
+    });
+
+    // Reset input value to allow re-uploading same file
+    event.target.value = '';
+  }
+
+  removeSubImage(index: number): void {
+    this.subImages.splice(index, 1);
   }
 
   generateSlug(str: string): string {
@@ -199,6 +248,7 @@ export class PostManagementComponent implements OnInit {
       status: formVal.status,
       thumbnail: formVal.thumbnail || '',
       thumbnailUrl: formVal.thumbnail || '',
+      subImages: this.subImages,
       summary: formVal.summary!,
       content: formVal.content!,
       viewCount: 0

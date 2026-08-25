@@ -20,6 +20,7 @@ export class PostDetailComponent implements OnInit {
   private metaService = inject(Meta);
 
   post: Post | null = null;
+  selectedImage: string | null = null;
   loading = true;
 
   ngOnInit(): void {
@@ -38,6 +39,7 @@ export class PostDetailComponent implements OnInit {
     this.postService.getPostBySlug(slug).subscribe({
       next: (post) => {
         this.post = post;
+        this.selectedImage = post.thumbnail || (post.subImages && post.subImages.length > 0 ? post.subImages[0] : null);
         this.loading = false;
 
         // Update Title & Meta for SEO
@@ -61,6 +63,10 @@ export class PostDetailComponent implements OnInit {
         this.loading = false;
       }
     });
+  }
+
+  selectImage(img: string): void {
+    this.selectedImage = img;
   }
 
   goBack(): void {

@@ -1,52 +1,111 @@
-    <div class="post-detail-page animate-fade" *ngIf="post">
-      <div class="home-sections-wrapper">
-        <div class="page-header">
-          <div class="container">
-            <ul class="breadcrumbs">
-              <li><a href="/">Trang Chủ</a></li>
-              <li><a href="/posts">Hoạt Động</a></li>
-              <li>Chi Tiết Bài Viết</li>
-            </ul>
-            <span class="badge badge-primary">{{ post.category?.name }}</span>
-            <h1>{{ post.title }}</h1>
-            <div class="post-meta-header">
-              <span>📅 Đăng ngày: {{ post.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
-              <span>👁️ {{ post.viewCount || 0 }} lượt xem</span>
-              <span *ngIf="post.user">👤 Tác giả: {{ post.user.username }}</span>
+<div class="post-detail-page animate-fade" *ngIf="post">
+  <div class="home-sections-wrapper">
+    <div class="page-header">
+      <div class="container">
+        <ul class="breadcrumbs">
+          <li><a href="/">Trang Chủ</a></li>
+          <li><a href="/posts">Hoạt Động</a></li>
+          <li>Chi Tiết Bài Viết</li>
+        </ul>
+        <span class="badge badge-primary">{{ post.category?.name }}</span>
+        <h1>{{ post.title }}</h1>
+        <div class="post-meta-header">
+          <span>📅 Đăng ngày: {{ post.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+          <span>👁️ {{ post.viewCount || 0 }} lượt xem</span>
+          <span *ngIf="post.user">👤 Tác giả: {{ post.user.username }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="container section-padding container-narrow">
+      <div class="post-wrapper">
+
+        <!-- MEDIA SHOWCASE SECTION -->
+        <div class="post-media-showcase" *ngIf="post.thumbnail || (post.subImages && post.subImages.length > 0)">
+          <!-- Trường hợp có cả thumbnail và ảnh phụ: Chia đôi 2 cột -->
+          <div class="media-split-grid" *ngIf="post.thumbnail && post.subImages && post.subImages.length > 0">
+            <!-- Cột trái: Ảnh Thumb đầy đủ kích thước -->
+            <div class="media-thumb-col">
+              <div class="main-thumb-frame">
+                <img [src]="selectedImage || post.thumbnail" [alt]="post.title" class="main-thumb-img">
+                <a [href]="selectedImage || post.thumbnail" target="_blank" class="view-full-btn" title="Xem ảnh gốc">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                  Xem ảnh gốc
+                </a>
+              </div>
+            </div>
+
+            <!-- Cột phải: Danh sách ảnh phụ -->
+            <div class="media-subimages-col">
+              <div class="subimages-header">
+                <span class="subimages-hint">Nhấp để xem</span>
+              </div>
+              <div class="subimages-grid-list">
+                <!-- Ảnh đại diện mặc định để click chọn lại -->
+                <div class="sub-thumb-item" [class.active]="selectedImage === post.thumbnail"
+                  (click)="selectImage(post.thumbnail)">
+                  <img [src]="post.thumbnail" [alt]="post.title">
+                  <span class="badge-tag">Thumb</span>
+                </div>
+
+                <!-- Danh sách ảnh phụ -->
+                <div *ngFor="let img of post.subImages; let i = index" class="sub-thumb-item"
+                  [class.active]="selectedImage === img" (click)="selectImage(img)">
+                  <img [src]="img" [alt]="post.title + ' ' + (i + 1)">
+                  <span class="badge-tag">Ảnh {{ i + 1 }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trường hợp chỉ có thumbnail -->
+          <div class="post-thumbnail-single" *ngIf="post.thumbnail && (!post.subImages || post.subImages.length === 0)">
+            <div class="main-thumb-frame">
+              <img [src]="post.thumbnail" [alt]="post.title" class="main-thumb-img">
+              <a [href]="post.thumbnail" target="_blank" class="view-full-btn" title="Xem ảnh gốc">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+                Xem ảnh gốc
+              </a>
+            </div>
+          </div>
+
+          <!-- Trường hợp chỉ có ảnh phụ -->
+          <div class="post-subimages-only" *ngIf="!post.thumbnail && post.subImages && post.subImages.length > 0">
+            <div class="subimages-grid-list standalone">
+              <a *ngFor="let img of post.subImages" [href]="img" target="_blank" class="sub-thumb-item standalone">
+                <img [src]="img" [alt]="post.title">
+              </a>
             </div>
           </div>
         </div>
-        <div class="container section-padding container-narrow">
-          <div class="post-wrapper">
-            <div class="post-thumbnail" *ngIf="post.thumbnail">
-              <img [src]="post.thumbnail" [alt]="post.title">
-            </div>
 
-            <div class="post-summary-box">
-              <p><strong>Tóm tắt:</strong> {{ post.summary }}</p>
-            </div>
+        <div class="post-summary-box">
+          <p><strong>Tóm tắt:</strong> {{ post.summary }}</p>
+        </div>
 
-            <div class="post-content rich-content" [innerHTML]="post.content"></div>
+        <div class="post-content rich-content" [innerHTML]="post.content"></div>
 
-            <div class="post-footer">
-              <button class="btn btn-secondary btn-sm" (click)="goBack()">← Quay Lại</button>
-              <div class="share-box">
-                <span>Chia sẻ bài viết:</span>
-                <a href="#" class="share-btn">📘 Facebook</a>
-                <a href="#" class="share-btn">🐦 Twitter</a>
-              </div>
-            </div>
+        <div class="post-footer">
+          <button class="btn btn-secondary btn-sm" (click)="goBack()">← Quay Lại</button>
+          <div class="share-box">
+            <span>Chia sẻ bài viết:</span>
+            <a href="#" class="share-btn">📘 Facebook</a>
+            <a href="#" class="share-btn">🐦 Twitter</a>
           </div>
         </div>
       </div>
     </div>
+  </div>
+</div>
 
-    <div class="container py-5 text-center" *ngIf="loading">
-      <div class="text-muted">Đang tải bài viết...</div>
-    </div>
+<div class="container py-5 text-center" *ngIf="loading">
+  <div class="text-muted">Đang tải bài viết...</div>
+</div>
 
-    <div class="container py-5 text-center" *ngIf="!loading && !post">
-      <div class="text-muted">Bài viết không tồn tại hoặc đã bị xóa.</div>
-      <a routerLink="/posts" class="btn btn-primary mt-3">Quay lại danh sách</a>
-    </div>
-  
+<div class="container py-5 text-center" *ngIf="!loading && !post">
+  <div class="text-muted">Bài viết không tồn tại hoặc đã bị xóa.</div>
+  <a routerLink="/posts" class="btn btn-primary mt-3">Quay lại danh sách</a>
+</div>

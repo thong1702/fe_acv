@@ -29,7 +29,9 @@ export interface Post {
   slug: string;
   content: string;
   summary: string;
-  thumbnail: string;
+  thumbnail?: string;
+  thumbnailUrl?: string;
+  subImages?: string[];
   viewCount: number;
   status: 'DRAFT' | 'PUBLISHED';
   category: Category;
