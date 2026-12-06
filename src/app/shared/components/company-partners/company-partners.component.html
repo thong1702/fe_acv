@@ -1,0 +1,134 @@
+@if (variant === 'marquee') {
+<ng-template #marqueeTrackTpl>
+  <div class="marquee-viewport" aria-label="Danh sách đối tác và khách hàng tiêu biểu">
+    <div class="marquee-track">
+      @for (partner of partners; track partner.id) {
+      <div class="marquee-tile" [title]="partner.fullName">
+        <div class="marquee-logo-box">
+          <img [src]="partner.logoUrl" [alt]="partner.shortName" [class.round-logo]="partner.isRoundLogo" loading="lazy" />
+        </div>
+        <span class="marquee-short-name">{{ partner.shortName }}</span>
+      </div>
+      }
+      @for (partner of partners; track 'dup-' + partner.id) {
+      <div class="marquee-tile" [title]="partner.fullName" aria-hidden="true">
+        <div class="marquee-logo-box">
+          <img [src]="partner.logoUrl" [alt]="partner.shortName" [class.round-logo]="partner.isRoundLogo" loading="lazy" />
+        </div>
+        <span class="marquee-short-name">{{ partner.shortName }}</span>
+      </div>
+      }
+    </div>
+  </div>
+</ng-template>
+
+@if (embedded) {
+<div class="partners-marquee-embedded">
+  <ng-container *ngTemplateOutlet="marqueeTrackTpl"></ng-container>
+  @if (showDetailLink) {
+  <div class="embedded-detail-action">
+    <a routerLink="/about/doi-tac-khach-hang" class="btn-outline-primary">Xem Chi Tiết Đối Tác</a>
+  </div>
+  }
+</div>
+} @else {
+<section class="section-padding partners-marquee-section">
+  <div class="container">
+    <div class="flex-between marquee-header">
+      <div>
+        <span class="sub-title">ĐỐI TÁC &amp; KHÁCH HÀNG</span>
+        <h2>Đối Tác &amp; Khách Hàng Tiêu Biểu</h2>
+      </div>
+      @if (showDetailLink) {
+      <a routerLink="/about/doi-tac-khach-hang" class="btn-outline-primary">Xem Tất Cả</a>
+      }
+    </div>
+
+    <ng-container *ngTemplateOutlet="marqueeTrackTpl"></ng-container>
+  </div>
+</section>
+}
+} @else {
+<section class="section-padding partners-detailed-section">
+  <div class="container">
+    <div class="text-center section-header">
+      <span class="sub-title-orange">ĐỐI TÁC &amp; KHÁCH HÀNG</span>
+      <h2 class="section-main-title">Đối Tác &amp; Khách Hàng Tiêu Biểu</h2>
+      <div class="title-underline"></div>
+      <p class="section-desc partners-lead">
+        ACV tự hào là đơn vị tư vấn và thẩm định giá tin cậy của các ngân hàng thương mại, công ty quản lý nợ và cơ quan nhà nước.
+      </p>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="partner-filter-bar" role="tablist" aria-label="Lọc theo nhóm đối tác">
+      @for (tab of filterTabs; track tab.key) {
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="selectedCategory === tab.key"
+        class="partner-filter-btn"
+        [class.active]="selectedCategory === tab.key"
+        (click)="setCategory(tab.key)">
+        {{ tab.label }}
+      </button>
+      }
+    </div>
+
+    <div class="partners-groups-wrap">
+      <!-- 3-Column Groups (Banks & AMCs) -->
+      @for (group of gridGroups; track group.key) {
+      @if (isGroupVisible(group.key)) {
+      <div class="partner-group-block">
+        <div class="partner-group-heading">
+          <span class="group-dot"></span>
+          <h3>{{ group.title }}</h3>
+        </div>
+        <div class="partners-grid-3">
+          @for (partner of group.items; track partner.id) {
+          <div class="partner-card">
+            <div class="partner-logo-stage">
+              <img [src]="partner.logoUrl" [alt]="partner.fullName" [class.round-logo]="partner.isRoundLogo" loading="lazy" />
+            </div>
+            <div class="partner-card-body">
+              <span class="partner-cat-pill">{{ partner.categoryLabel }}</span>
+              <h4 class="partner-full-name">{{ partner.fullName }}</h4>
+              <p class="partner-desc">{{ partner.description }}</p>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+      }
+      }
+
+      <!-- Wide Featured Group (Government & Judicial Agency) -->
+      @if (isGroupVisible('gov')) {
+      <div class="partner-group-block">
+        <div class="partner-group-heading">
+          <span class="group-dot"></span>
+          <h3>Cơ quan Nhà nước &amp; Tư pháp</h3>
+        </div>
+        @for (partner of govPartners; track partner.id) {
+        <div class="partner-card partner-wide-card">
+          <div class="wide-left">
+            <div class="wide-logo-box">
+              <img [src]="partner.logoUrl" [alt]="partner.fullName" class="round-logo" loading="lazy" />
+            </div>
+            <div class="wide-info">
+              <span class="partner-cat-pill">{{ partner.categoryLabel }}</span>
+              <h4 class="wide-full-name">{{ partner.fullName }}</h4>
+              <p class="partner-desc wide-desc">{{ partner.description }}</p>
+            </div>
+          </div>
+          @if (partner.note) {
+          <div class="wide-note">{{ partner.note }}</div>
+          }
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </div>
+</section>
+}
