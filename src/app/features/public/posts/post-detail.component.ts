@@ -72,4 +72,13 @@ export class PostDetailComponent implements OnInit {
   goBack(): void {
     this.router.navigate(['/posts']);
   }
+
+  facebookShareUrl(): string {
+    return 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href);
+  }
+
+  xShareUrl(): string {
+    return 'https://x.com/intent/post?url=' + encodeURIComponent(window.location.href)
+      + '&text=' + encodeURIComponent(this.post?.title || '');
+  }
 }

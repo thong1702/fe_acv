@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export interface NetworkLocation {
@@ -77,6 +77,78 @@ export class CompanyNetworkComponent {
   ];
 
   selectedNetworkIndex = 0;
+
+  /** Custom location dropdown (a native <select> cannot show the pin icon in its options). */
+  @ViewChild('locationMenu') locationMenu?: ElementRef<HTMLElement>;
+  locationMenuOpen = false;
+  activeLocationIndex = 0;
+
+  toggleLocationMenu(): void {
+    if (this.locationMenuOpen) {
+      this.closeLocationMenu();
+    } else {
+      this.openLocationMenu();
+    }
+  }
+
+  openLocationMenu(): void {
+    this.activeLocationIndex = this.selectedNetworkIndex;
+    this.locationMenuOpen = true;
+  }
+
+  closeLocationMenu(): void {
+    this.locationMenuOpen = false;
+  }
+
+  chooseLocation(index: number): void {
+    this.selectLocation(index);
+    this.closeLocationMenu();
+  }
+
+  onLocationKeydown(event: KeyboardEvent): void {
+    const last = this.networkLocations.length - 1;
+    if (!this.locationMenuOpen) {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) {
+        event.preventDefault();
+        this.openLocationMenu();
+      }
+      return;
+    }
+    switch (event.key) {
+      case 'ArrowDown':
+        this.activeLocationIndex = Math.min(this.activeLocationIndex + 1, last);
+        break;
+      case 'ArrowUp':
+        this.activeLocationIndex = Math.max(this.activeLocationIndex - 1, 0);
+        break;
+      case 'Home':
+        this.activeLocationIndex = 0;
+        break;
+      case 'End':
+        this.activeLocationIndex = last;
+        break;
+      case 'Enter':
+      case ' ':
+        this.chooseLocation(this.activeLocationIndex);
+        break;
+      case 'Escape':
+        this.closeLocationMenu();
+        break;
+      case 'Tab':
+        this.closeLocationMenu();
+        return;
+      default:
+        return;
+    }
+    event.preventDefault();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (this.locationMenuOpen && !this.locationMenu?.nativeElement.contains(event.target as Node)) {
+      this.closeLocationMenu();
+    }
+  }
 
   selectLocation(index: any): void {
     this.selectedNetworkIndex = Number(index);

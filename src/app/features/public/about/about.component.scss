@@ -2,37 +2,6 @@
       background-color: transparent;
     }
 
-    /* ── Page header ── */
-    .page-header {
-      background: var(--primary-color);
-      color: white;
-      padding: 40px 0;
-    }
-
-    .page-header h1 {
-      color: white;
-      font-size: 2rem;
-      margin-top: 10px;
-    }
-
-    .breadcrumbs {
-      display: flex;
-      list-style: none;
-      padding: 0;
-      font-size: 0.85rem;
-      gap: 8px;
-      color: rgba(255,255,255,0.7);
-    }
-
-    .breadcrumbs a {
-      color: white;
-    }
-
-    .breadcrumbs li:not(:last-child)::after {
-      content: '/';
-      margin-left: 8px;
-    }
-
     /* ── Thư Ngỏ Section ── */
     .open-letter-section {
       background: linear-gradient(135deg, #f8faff 0%, #eef2ff 100%);
@@ -240,6 +209,10 @@
       margin-top: 32px;
       margin-bottom: 50px;
 
+      &.mb-compact {
+        margin-bottom: 0;
+      }
+
       p {
         font-size: 0.95rem;
         color: #334155;
@@ -254,6 +227,16 @@
       font-weight: 800;
       color: #0f172a;
       margin-bottom: 6px;
+    }
+
+    .core-values-full-section .section-header {
+      .title-underline {
+        margin-bottom: 16px;
+      }
+
+      .section-desc {
+        margin: 0;
+      }
     }
 
     .subsection-desc {
@@ -284,8 +267,20 @@
         }
 
         .vci-icon-box {
-          font-size: 2.2rem;
-          margin-bottom: 12px;
+          width: 56px;
+          height: 56px;
+          margin: 0 auto 14px;
+          border-radius: 14px;
+          background: #eff6ff;
+          color: #1e3a8a;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .vci-icon {
+            width: 28px;
+            height: 28px;
+          }
         }
 
         h4 {
@@ -915,46 +910,595 @@
       margin: 0;
     }
 
-    /* ── Legal Info Badge Grid (Page 1) ── */
-    .legal-info-badge-grid {
+    /* ── ACV Corporate Overview Section (matches "Giới thiệu doanh nghiệp" design) ── */
+    .intro-corporate-bg {
+      --acv-navy: #0c2a6b;
+      --acv-text: #1f2c4d;
+      --acv-muted: #4b5a78;
+      --acv-font-heading: var(--font-display);
+      --acv-font-body: var(--font-primary);
+      position: relative;
+      overflow: hidden;
+      padding-top: 20px !important;
+      font-family: var(--acv-font-body);
+      background:
+        radial-gradient(ellipse 300px 220px at 0 0, #dceefd 0%, rgba(232, 243, 254, 0.6) 45%, rgba(246, 250, 253, 0) 100%),
+        #f6fafd !important;
+    }
+
+    /* Same width as the site's .container (1200px, 24px gutters) so it lines up with the other sections */
+    .acv-corporate-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Heading + intro text; the hero illustration sits bottom-right, resting on the document cards */
+    .acv-intro-top {
+      position: relative;
+    }
+
+    .acv-hero-visual {
+      position: absolute;
+      right: 0;
+      bottom: -36px;
+      width: 420px;
+      height: auto;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 36px), transparent 100%), linear-gradient(to bottom, transparent 0, #000 36px, #000 calc(100% - 26px), transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 36px), transparent 100%), linear-gradient(to bottom, transparent 0, #000 36px, #000 calc(100% - 26px), transparent 100%);
+      mask-composite: intersect;
+    }
+
+    /* Headings use the site-wide .section-header style (same as the home page) */
+    .acv-intro-top .section-header {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 0;
+
+      .title-underline {
+        margin-bottom: 24px;
+      }
+    }
+
+    /* Intro paragraphs */
+    .acv-intro-text {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 14px 0 0 32px;
+
+      p {
+        margin: 0 0 8px;
+        font-family: var(--acv-font-body);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 26px;
+        color: var(--acv-text);
+        text-align: left;
+        text-indent: 0 !important;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        strong {
+          font-weight: 600;
+          color: var(--acv-navy);
+        }
+      }
+    }
+
+    /* Document cards */
+    .acv-documents {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 36px;
+    }
 
-      .legal-badge-card {
-        display: flex;
+    .acv-document {
+      --doc-title: var(--acv-navy);
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 206px;
+      padding: 28px 58px 28px 40px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(100deg, #f3f8ff 0%, #f2f8ff 55%, #edf5fd 100%);
+      border: 1px solid #d5e1f1;
+      box-shadow: 0 8px 22px rgba(30, 80, 150, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(30, 80, 150, 0.13);
+      }
+
+      .adc-wave-svg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 200px;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      &.gold {
+        background: linear-gradient(100deg, #fbfaf6 0%, #faf9f6 55%, #f6f6f4 100%);
+        border-color: #e9e4d8;
+        box-shadow: 0 8px 22px rgba(120, 95, 40, 0.08);
+
+        .acv-doc-content {
+          margin-left: 20px;
+
+          h2 {
+            font-size: 20.5px;
+          }
+
+          p {
+            max-width: 390px;
+          }
+        }
+
+        .acv-doc-icon {
+          background: radial-gradient(circle at 50% 42%, #fefcf8 0%, #fcfaf5 62%, #f4efe5 100%);
+          box-shadow: 0 8px 20px rgba(150, 115, 40, 0.13), 0 0 0 5px rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(232, 222, 200, 0.7);
+        }
+
+        .acv-btn.primary {
+          background: linear-gradient(180deg, #bb7e0a 0%, #b27604 55%, #a76e02 100%);
+          box-shadow: 0 5px 12px rgba(150, 100, 10, 0.25);
+        }
+
+        .acv-btn.secondary {
+          color: #9a6a14;
+          background: #fcf8ef;
+          border-color: #ecdcb8;
+          box-shadow: 0 3px 8px rgba(160, 120, 40, 0.1);
+        }
+
+        .acv-doc-chevron {
+          background: #fbf2df;
+          color: #c08a22;
+
+          &:hover {
+            background: #f8e7c2;
+          }
+        }
+      }
+    }
+
+    .acv-doc-icon {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 112px;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #0c46a0;
+      background: radial-gradient(circle at 50% 42%, #fbfdff 0%, #f4f8ff 62%, #e8f0fb 100%);
+      box-shadow: 0 8px 20px rgba(25, 70, 140, 0.13), 0 0 0 5px rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(205, 220, 240, 0.7);
+
+      svg {
+        transform: scale(0.8);
+      }
+    }
+
+    .acv-doc-content {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-width: 0;
+      margin-left: 24px;
+
+      h2 {
+        margin: 0;
+        font-family: var(--acv-font-heading);
+        font-size: 22.5px;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--doc-title);
+        white-space: nowrap;
+      }
+
+      p {
+        max-width: 380px;
+        margin: 6px 0 0;
+        font-family: var(--acv-font-body);
+        font-size: 15px;
+        line-height: 24px;
+        color: var(--acv-muted);
+        text-indent: 0 !important;
+      }
+    }
+
+    .acv-doc-line {
+      width: 44px;
+      height: 3px;
+      margin: 12px 0 0;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #d9a23a, #e0ad46);
+    }
+
+    .acv-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 18px 0 0 -2px;
+    }
+
+    .acv-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 19px;
+      border: 1px solid transparent;
+      font-family: var(--acv-font-heading);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.25s ease, filter 0.25s ease;
+
+      &.primary {
+        min-width: 124px;
+        color: #ffffff;
+        background: linear-gradient(180deg, #0a52a3 0%, #054a98 50%, #043d88 100%);
+        box-shadow: 0 5px 12px rgba(5, 60, 140, 0.25);
+      }
+
+      &.secondary {
+        min-width: 132px;
+        height: 40px;
+        margin-top: -1px;
+        color: var(--acv-navy);
+        background: #f6f9fe;
+        border-color: #cbdcf1;
+        box-shadow: 0 3px 8px rgba(30, 80, 150, 0.08);
+      }
+
+      &:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+    }
+
+    .acv-doc-chevron {
+      position: absolute;
+      z-index: 2;
+      right: 16px;
+      bottom: 40px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #deebfd;
+      color: #0f3387;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+
+      &:hover {
+        background: #cfe1fb;
+        transform: translateX(2px);
+      }
+    }
+
+    /* "Danh mục khác" heading between the two card rows */
+    .acv-corporate-container > .section-header {
+      margin-top: 44px;
+      margin-bottom: 0;
+
+      .title-underline {
+        margin-bottom: 0;
+      }
+    }
+
+    /* Info cards */
+    .acv-info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .acv-info-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      min-height: 124px;
+      padding: 16px 38px 14px 12px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, #fafcff 0%, #f7fbfe 100%);
+      border: 1px solid #dfe7f2;
+      box-shadow: 0 5px 16px rgba(40, 90, 160, 0.07);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 22px rgba(40, 90, 160, 0.12);
+      }
+    }
+
+    .acv-info-icon {
+      flex: 0 0 56px;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #0d55b0;
+      background: radial-gradient(circle at 50% 45%, #eaf3fe 0%, #e6f0fd 70%, #e2ecfa 100%);
+
+      &.gold {
+        background: radial-gradient(circle at 50% 45%, #fdf8ea 0%, #fcf5e3 70%, #f9efd9 100%);
+      }
+
+      svg {
+        transform: scale(0.8);
+      }
+    }
+
+    .acv-info-content {
+      min-width: 0;
+      margin-left: 10px;
+      padding-top: 3px;
+
+      h3 {
+        margin: 0;
+        font-family: var(--acv-font-heading);
+        font-size: 14.5px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--acv-navy);
+      }
+
+      p {
+        margin: 6px 0 0;
+        font-family: var(--acv-font-body);
+        font-size: 13.4px;
+        line-height: 20px;
+        color: var(--acv-muted);
+        text-indent: 0 !important;
+      }
+    }
+
+    .acv-info-chevron {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      margin-top: -14px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e2edfb;
+      color: #173a85;
+    }
+
+    /* Slogan banner */
+    .acv-slogan {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 84px;
+      margin: 36px 0;
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: center;
+      background: linear-gradient(90deg,
+        #4b82c4 0%, #3770b3 10.7%, #3168ac 23.4%, #3067ab 51.9%, #356cb0 58.5%,
+        #3f77b8 65.7%, #5a90ce 73.9%, #9ac0ef 82.7%, #c9e0f8 91.5%, #edf4ff 95.9%, #f5f8fe 100%);
+      box-shadow: 0 10px 22px rgba(60, 120, 200, 0.2);
+
+      .slogan-left {
+        position: absolute;
+        left: -40px;
+        top: 0;
+        width: 330px;
+        height: 100%;
+        object-fit: cover;
+        object-position: left center;
+        pointer-events: none;
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 50px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 calc(100% - 50px), transparent 100%);
+      }
+
+      .slogan-skyline {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 290px;
+        height: 100%;
+        object-fit: cover;
+        object-position: right center;
+        pointer-events: none;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 46px);
+        mask-image: linear-gradient(to right, transparent 0, #000 46px);
+      }
+
+      p {
+        position: relative;
+        z-index: 1;
+        margin: 0 0 0 -8px;
+        font-family: var(--acv-font-heading);
+        font-size: 20.5px;
+        font-style: italic;
+        font-weight: 600;
+        line-height: 1.3;
+        color: #ffffff;
+        text-shadow: 0 1px 2px rgba(10, 40, 100, 0.25);
+        text-indent: 0 !important;
+      }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1199px) {
+      .acv-hero-visual {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        display: block;
+        width: min(420px, 100%);
+        margin: 0 auto 6px;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%), linear-gradient(to bottom, transparent 0, #000 40px, #000 calc(100% - 26px), transparent 100%);
+        -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(to right, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%), linear-gradient(to bottom, transparent 0, #000 40px, #000 calc(100% - 26px), transparent 100%);
+        mask-composite: intersect;
+      }
+
+      .acv-intro-text {
+        max-width: none;
+        margin-left: 0;
+      }
+
+      .acv-doc-content p,
+      .acv-document.gold .acv-doc-content p {
+        max-width: 680px;
+      }
+
+      .acv-documents {
+        grid-template-columns: 1fr;
+      }
+
+      .acv-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .acv-slogan {
+        height: auto;
+        min-height: 84px;
+        padding: 14px 0;
+
+        p {
+          margin: 0;
+          padding: 0 24% 0 14%;
+          font-size: 18px;
+          text-wrap: balance;
+        }
+
+        .slogan-skyline {
+          width: 280px;
+          object-fit: cover;
+          object-position: right center;
+        }
+      }
+    }
+
+    @media (max-width: 640px) {
+      .acv-intro-text p,
+      .acv-intro-text p + p {
+        font-size: 15px;
+        line-height: 24px;
+      }
+
+      .acv-document {
+        min-height: 0;
+        padding: 22px 16px;
+        flex-direction: column;
         align-items: flex-start;
-        gap: 14px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-radius: 12px;
-        padding: 16px;
-        transition: all 0.25s ease;
 
-        &:hover {
-          background: #ffffff;
-          border-color: #2b5f97;
-          box-shadow: 0 8px 24px rgba(43, 95, 151, 0.08);
-          transform: translateY(-2px);
+        .adc-wave-svg {
+          width: 100px;
+          height: 118px;
+        }
+      }
+
+      .acv-doc-icon {
+        flex-basis: 84px;
+        width: 84px;
+        height: 84px;
+
+        svg {
+          transform: scale(0.6);
+        }
+      }
+
+      .acv-doc-content,
+      .acv-document.gold .acv-doc-content {
+        margin: 16px 0 0;
+
+        h2 {
+          font-size: 20px;
+          margin-top: 0;
         }
 
-        .lbc-icon {
-          font-size: 1.4rem;
-          line-height: 1;
+        p {
+          max-width: none;
+          margin-top: 6px;
+          font-size: 14.5px;
+          line-height: 23px;
+        }
+      }
+
+      .acv-doc-chevron {
+        top: 22px;
+        bottom: auto;
+        right: 16px;
+        width: 36px;
+        height: 36px;
+      }
+
+      .acv-btn {
+        font-size: 14.5px;
+        padding: 0 16px;
+
+        &.primary,
+        &.secondary {
+          min-width: 0;
+        }
+      }
+
+      .acv-info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .acv-info-card {
+        min-height: 110px;
+      }
+
+      .acv-slogan {
+        height: auto;
+        min-height: 93px;
+        padding: 18px 20px;
+
+        .slogan-left {
+          width: 260px;
+          object-fit: cover;
+          object-position: left center;
         }
 
-        .lbc-text {
-          strong {
-            display: block;
-            font-size: 0.85rem;
-            color: #1e3a8a;
-            margin-bottom: 2px;
-          }
-          span {
-            font-size: 0.82rem;
-            color: #475569;
-            line-height: 1.4;
-          }
+        .slogan-skyline {
+          width: 180px;
+          opacity: 0.45;
+        }
+
+        p {
+          padding: 0;
+          font-size: 17px;
         }
       }
     }
@@ -963,34 +1507,14 @@
     .leadership-section {
       position: relative;
 
-      .editorial-title {
-        font-family: 'Outfit', 'Inter', var(--font-primary, sans-serif);
-        font-size: 2.2rem;
-        font-weight: 800;
-        letter-spacing: -0.5px;
-        color: #0f172a;
-
-        @media (max-width: 768px) {
-          font-size: 1.75rem;
-        }
-      }
-
       .sub-title-gold {
         font-size: 0.8rem;
         font-weight: 800;
-        color: #b45309;
+        color: #9a6a14;
         text-transform: uppercase;
         letter-spacing: 2px;
         display: block;
         margin-bottom: 6px;
-      }
-
-      .gold-underline {
-        width: 60px;
-        height: 3px;
-        background: linear-gradient(90deg, #2b5f97 0%, #d97706 100%);
-        border-radius: 4px;
-        margin: 12px auto 0 auto;
       }
 
       .slider-progress-bar-container {
@@ -1004,7 +1528,7 @@
         .slider-progress-bar {
           width: 100%;
           height: 100%;
-          background: linear-gradient(90deg, #2b5f97 0%, #d97706 100%);
+          background: linear-gradient(90deg, #d9a23a, #e0ad46);
           border-radius: 4px;
           animation: progressBarRun 2.5s linear infinite;
 
@@ -1155,8 +1679,8 @@
               box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
 
               &.tier-gold-card {
-                border: 2px solid #d97706;
-                box-shadow: 0 16px 40px rgba(217, 119, 6, 0.18);
+                border: 2px solid #d9a23a;
+                box-shadow: 0 16px 40px rgba(150, 100, 10, 0.16);
               }
             }
           }
@@ -1187,8 +1711,8 @@
           &.active {
             width: 28px;
             border-radius: 10px;
-            background: linear-gradient(90deg, #2b5f97 0%, #d97706 100%);
-            box-shadow: 0 2px 10px rgba(217, 119, 6, 0.35);
+            background: linear-gradient(90deg, #d9a23a, #e0ad46);
+            box-shadow: 0 2px 8px rgba(150, 100, 10, 0.3);
           }
         }
       }
@@ -1246,9 +1770,9 @@
         }
 
         &.tier-gold {
-          background: linear-gradient(135deg, #92400e 0%, #d97706 100%);
+          background: linear-gradient(180deg, #bb7e0a 0%, #b27604 55%, #a76e02 100%);
           color: #ffffff;
-          box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+          box-shadow: 0 4px 12px rgba(150, 100, 10, 0.25);
         }
 
         &.tier-silver {
@@ -1292,11 +1816,9 @@
           color: #ffffff;
 
           &.gold-mono {
-            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #92400e 100%);
-
             .monogram-text {
-              color: #f59e0b;
-              text-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
+              color: #e0ad46;
+              text-shadow: 0 2px 10px rgba(217, 162, 58, 0.4);
             }
           }
 
@@ -1488,26 +2010,16 @@
               svg {
                 width: 16px;
                 height: 16px;
+                stroke-width: 2.2;
               }
 
-              &.icon-location {
-                background: #ffedd5;
-                color: #ea580c;
-              }
-
-              &.icon-code {
-                background: #dcfce7;
-                color: #15803d;
-              }
-
-              &.icon-user {
-                background: #e0f2fe;
-                color: #0369a1;
-              }
-
+              /* Same outline icons as the footer and the network map: sky blue on a soft sky tile. */
+              &.icon-location,
+              &.icon-code,
+              &.icon-user,
               &.icon-phone {
-                background: #fee2e2;
-                color: #dc2626;
+                background: #f0f9ff;
+                color: #38bdf8;
               }
             }
 
@@ -1525,7 +2037,7 @@
                 line-height: 1.5;
               }
               .phone-link {
-                color: #ea580c;
+                color: #1e3a8a;
                 font-weight: 700;
                 text-decoration: none;
                 &:hover {
@@ -1566,8 +2078,8 @@
           .office-tag {
             display: inline-block;
             padding: 2px 8px;
-            background: #e0f2fe;
-            color: #0369a1;
+            background: #eff6ff;
+            color: #1e3a8a;
             font-size: 0.72rem;
             font-weight: 700;
             border-radius: 6px;
@@ -1606,26 +2118,16 @@
               svg {
                 width: 16px;
                 height: 16px;
+                stroke-width: 2.2;
               }
 
-              &.icon-location {
-                background: #ffedd5;
-                color: #ea580c;
-              }
-
-              &.icon-code {
-                background: #dcfce7;
-                color: #15803d;
-              }
-
-              &.icon-user {
-                background: #e0f2fe;
-                color: #0369a1;
-              }
-
+              /* Same outline icons as the footer and the network map: sky blue on a soft sky tile. */
+              &.icon-location,
+              &.icon-code,
+              &.icon-user,
               &.icon-phone {
-                background: #fee2e2;
-                color: #dc2626;
+                background: #f0f9ff;
+                color: #38bdf8;
               }
             }
 
@@ -1642,6 +2144,16 @@
                 line-height: 1.45;
                 display: block;
               }
+
+              .phone-link {
+                color: #1e3a8a;
+                font-weight: 700;
+                text-decoration: none;
+
+                &:hover {
+                  text-decoration: underline;
+                }
+              }
             }
           }
         }
@@ -1649,6 +2161,21 @@
     }
   
     /* ── Profile Detail Button & Valuers Table ── */
+    .btn-profile-detail .btn-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .pmb-contact-icon {
+      width: 15px;
+      height: 15px;
+      margin-right: 2px;
+      vertical-align: -2px;
+      color: #38bdf8;
+      stroke-width: 2.2;
+    }
+
     .btn-profile-detail {
       display: inline-flex;
       align-items: center;

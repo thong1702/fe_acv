@@ -4,7 +4,7 @@
   <div class="container relative-z">
     <!-- Section Header đồng bộ với các mục khác trên website -->
     <div class="text-center section-header mb-5">
-      <span class="sub-title-orange" data-icon="🌐">MẠNG LƯỚI HOẠT ĐỘNG</span>
+      <span class="sub-title-orange">MẠNG LƯỚI HOẠT ĐỘNG</span>
       <h2 class="section-main-title">Mạng Lưới Công Ty</h2>
       <div class="title-underline"></div>
     </div>
@@ -22,10 +22,10 @@
               (click)="selectLocation(i)" [title]="loc.name">
               <div class="pin-pulse"></div>
               <div class="pin-icon-wrap">
-                <svg width="14" height="17" viewBox="0 0 24 28" class="pin-svg">
-                  <path
-                    d="M12 0C5.37 0 0 5.37 0 12c0 9 12 16 12 16s12-7 12-16c0-6.63-5.37-12-12-12zm0 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"
-                    class="pin-path" stroke="#ffffff" stroke-width="1.5" />
+                <!-- Same map-pin icon as the footer and the location dropdown -->
+                <svg viewBox="0 0 24 24" class="pin-svg" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" class="pin-path"></path>
+                  <circle cx="12" cy="10" r="3" class="pin-dot"></circle>
                 </svg>
               </div>
               <span class="pin-tooltip">{{ loc.city }} - {{ loc.name }}</span>
@@ -43,27 +43,46 @@
         </p>
 
         <!-- Location Search Dropdown -->
-        <div class="location-select-wrapper">
-          <select class="location-select" [value]="selectedNetworkIndex"
-            (change)="selectLocation($any($event.target).value)">
+        <div class="location-select-wrapper" #locationMenu [class.open]="locationMenuOpen">
+          <button type="button" class="location-select" role="combobox" aria-haspopup="listbox"
+            aria-label="Chọn văn phòng" aria-controls="location-select-list" [attr.aria-expanded]="locationMenuOpen"
+            [attr.aria-activedescendant]="locationMenuOpen ? 'location-option-' + activeLocationIndex : null"
+            (click)="toggleLocationMenu()" (keydown)="onLocationKeydown($event)">
+            <svg class="location-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span class="location-select-text">{{ networkLocations[selectedNetworkIndex].city }} - {{ networkLocations[selectedNetworkIndex].name }}</span>
+            <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          @if (locationMenuOpen) {
+          <ul class="location-select-list" id="location-select-list" role="listbox" aria-label="Văn phòng">
             @for (loc of networkLocations; track loc.id; let i = $index) {
-            <option [value]="i">
-              📍 {{ loc.city }} - {{ loc.name }}
-            </option>
+            <li role="option" [id]="'location-option-' + i" [attr.aria-selected]="i === selectedNetworkIndex"
+              [class.selected]="i === selectedNetworkIndex" [class.active]="i === activeLocationIndex"
+              (mouseenter)="activeLocationIndex = i" (click)="chooseLocation(i)">
+              <svg class="location-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>{{ loc.city }} - {{ loc.name }}</span>
+            </li>
             }
-          </select>
-          <span class="select-arrow">∨</span>
+          </ul>
+          }
         </div>
 
         <!-- Active Office Card Slider Box -->
         <div class="office-slider-container">
-          <button class="slider-arrow prev-btn" (click)="prevLocation()" title="Văn phòng trước">
-            ←
+          <button class="slider-arrow prev-btn" (click)="prevLocation()" title="Văn phòng trước" aria-label="Văn phòng trước">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
 
           <div class="office-active-card">
             <div class="oac-icon-header">
-              <span class="oac-badge-icon">🏢</span>
+              <svg class="oac-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               <span class="oac-city-name">{{ networkLocations[selectedNetworkIndex].city }}</span>
             </div>
             <h3 class="oac-title">{{ networkLocations[selectedNetworkIndex].name }}</h3>
@@ -76,8 +95,8 @@
             </div>
           </div>
 
-          <button class="slider-arrow next-btn" (click)="nextLocation()" title="Văn phòng tiếp">
-            →
+          <button class="slider-arrow next-btn" (click)="nextLocation()" title="Văn phòng tiếp" aria-label="Văn phòng tiếp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         </div>
 

@@ -1,18 +1,25 @@
 <div class="post-detail-page animate-fade" *ngIf="post">
   <div class="home-sections-wrapper">
-    <div class="page-header">
+    <div class="page-header page-header--hero">
       <div class="container">
         <ul class="breadcrumbs">
-          <li><a href="/">Trang Chủ</a></li>
+          <li>
+            <a href="/">
+              <svg width="20" height="19" viewBox="0 0 24 23" fill="currentColor" aria-hidden="true">
+                <path d="M12 1.2.9 11.1a1 1 0 0 0 1.3 1.5l1.3-1.1V21a1.2 1.2 0 0 0 1.2 1.2h5.1v-6.4h4.4v6.4h5.1a1.2 1.2 0 0 0 1.2-1.2v-9.5l1.3 1.1a1 1 0 0 0 1.3-1.5z"/>
+              </svg>
+              <span>Trang Chủ</span>
+            </a>
+          </li>
           <li><a href="/posts">Hoạt Động</a></li>
           <li>Chi Tiết Bài Viết</li>
         </ul>
         <span class="badge badge-primary">{{ post.category?.name }}</span>
-        <h1>{{ post.title }}</h1>
+        <h2>{{ post.title }}</h2>
         <div class="post-meta-header">
-          <span>📅 Đăng ngày: {{ post.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
-          <span>👁️ {{ post.viewCount || 0 }} lượt xem</span>
-          <span *ngIf="post.user">👤 Tác giả: {{ post.user.username }}</span>
+          <span><svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Đăng ngày: {{ post.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+          <span><svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> {{ post.viewCount || 0 }} lượt xem</span>
+          <span *ngIf="post.user"><svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Tác giả: {{ post.user.username }}</span>
         </div>
       </div>
     </div>
@@ -89,11 +96,11 @@
         <div class="post-content rich-content" [innerHTML]="post.content"></div>
 
         <div class="post-footer">
-          <button class="btn btn-secondary btn-sm" (click)="goBack()">← Quay Lại</button>
+          <button class="btn btn-secondary btn-sm" (click)="goBack()"><svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Quay Lại</button>
           <div class="share-box">
             <span>Chia sẻ bài viết:</span>
-            <a href="#" class="share-btn">📘 Facebook</a>
-            <a href="#" class="share-btn">🐦 Twitter</a>
+            <a [href]="facebookShareUrl()" class="share-btn" target="_blank" rel="noopener noreferrer"><svg class="share-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.6c0-.8.2-1.3 1.4-1.3H17V2.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.5v3.3h2.8V22H14v-10.2h2.8l.4-3.3z"/></svg> Facebook</a>
+            <a [href]="xShareUrl()" class="share-btn" target="_blank" rel="noopener noreferrer"><svg class="share-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78zm-1.08 16.18h1.7L7.4 4.73H5.58z"/></svg> X</a>
           </div>
         </div>
       </div>

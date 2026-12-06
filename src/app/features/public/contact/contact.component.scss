@@ -35,8 +35,8 @@
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background: var(--primary-light);
-    color: var(--primary-color);
+    background: #f0f9ff;
+    color: #38bdf8;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -45,6 +45,7 @@
     svg {
       width: 24px;
       height: 24px;
+      stroke-width: 2.2;
     }
   }
 
@@ -65,7 +66,7 @@
 
     .highlight-text {
       font-weight: 700;
-      color: var(--primary-color);
+      color: #1e3a8a;
       font-size: 0.95rem;
     }
 
@@ -244,7 +245,7 @@
     .badge-tag {
       display: inline-block;
       background: rgba(255, 255, 255, 0.15);
-      color: #60a5fa;
+      color: #38bdf8;
       font-size: 0.72rem;
       font-weight: 800;
       padding: 3px 10px;
@@ -271,8 +272,9 @@
         width: 24px;
         height: 24px;
         border-radius: 50%;
-        background: #10b981;
-        color: white;
+        background: rgba(56, 189, 248, 0.12);
+        border: 1.5px solid #38bdf8;
+        color: #38bdf8;
         font-weight: 900;
         font-size: 0.85rem;
         display: flex;
@@ -364,8 +366,8 @@
   .coc-tag {
     display: inline-block;
     padding: 2px 8px;
-    background: #e0f2fe;
-    color: #0369a1;
+    background: #eff6ff;
+    color: #1e3a8a;
     font-size: 0.72rem;
     font-weight: 700;
     border-radius: 6px;
@@ -395,17 +397,14 @@
     .coc-inline-icon {
       width: 18px;
       height: 18px;
-      color: var(--primary-color);
+      color: #38bdf8;
+      stroke-width: 2.2;
       flex-shrink: 0;
       margin-top: 2px;
-
-      &.phone-icon {
-        color: var(--primary-color);
-      }
     }
 
     a {
-      color: var(--primary-color);
+      color: #1e3a8a;
       font-weight: 700;
       text-decoration: none;
 

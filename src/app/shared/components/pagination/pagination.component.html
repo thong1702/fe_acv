@@ -35,8 +35,8 @@
           class="page-btn nav-btn"
           [disabled]="currentPage === 0"
           (click)="onPageChange(currentPage - 1)"
-          title="Trang trước">
-          &lt;
+          title="Trang trước" aria-label="Trang trước">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
 
         @for (page of getPageArray(); track page) {
@@ -52,8 +52,8 @@
           class="page-btn nav-btn"
           [disabled]="currentPage === totalPages - 1 || totalPages === 0"
           (click)="onPageChange(currentPage + 1)"
-          title="Trang sau">
-          &gt;
+          title="Trang sau" aria-label="Trang sau">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
     }

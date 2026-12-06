@@ -96,6 +96,11 @@
     &.nav-btn {
       font-weight: 700;
       font-size: 1rem;
+
+      .nav-icon {
+        width: 16px;
+        height: 16px;
+      }
     }
   }
 }

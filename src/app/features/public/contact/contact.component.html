@@ -2,13 +2,20 @@
   <div class="home-sections-wrapper">
 
     <!-- Page Header đồng bộ màu xanh chữ trắng -->
-    <div class="page-header">
+    <div class="page-header page-header--hero">
       <div class="container">
         <ul class="breadcrumbs">
-          <li><a href="/">Trang Chủ</a></li>
+          <li>
+            <a href="/">
+              <svg width="20" height="19" viewBox="0 0 24 23" fill="currentColor" aria-hidden="true">
+                <path d="M12 1.2.9 11.1a1 1 0 0 0 1.3 1.5l1.3-1.1V21a1.2 1.2 0 0 0 1.2 1.2h5.1v-6.4h4.4v6.4h5.1a1.2 1.2 0 0 0 1.2-1.2v-9.5l1.3 1.1a1 1 0 0 0 1.3-1.5z"/>
+              </svg>
+              <span>Trang Chủ</span>
+            </a>
+          </li>
           <li>Liên Hệ</li>
         </ul>
-        <h1>Liên Hệ Với Chúng Tôi</h1>
+        <h2>Liên Hệ Với Chúng Tôi</h2>
       </div>
     </div>
 
@@ -142,7 +149,12 @@
               <div class="form-actions">
                 <button type="submit" class="btn-submit-contact" [disabled]="submitting">
                   <span *ngIf="submitting" class="spinner-small"></span>
-                  <span>{{ submitting ? 'ĐANG GỬI THÔNG TIN...' : '🚀 GỬI YÊU CẦU TƯ VẤN' }}</span>
+                  <svg *ngIf="!submitting" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <span>{{ submitting ? 'ĐANG GỬI THÔNG TIN...' : 'GỬI YÊU CẦU TƯ VẤN' }}</span>
                 </button>
               </div>
 
@@ -209,7 +221,9 @@
         <!-- Section 5 Văn Phòng Đại Diện -->
         <div class="offices-contact-section">
           <div class="text-center section-header mb-4">
+            <span class="sub-title-orange">HỆ THỐNG VĂN PHÒNG ĐẠI DIỆN</span>
             <h2 class="section-main-title">Văn Phòng Đại Diện</h2>
+            <div class="title-underline"></div>
           </div>
 
           <div class="offices-contact-grid">

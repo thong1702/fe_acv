@@ -1,17 +1,172 @@
 <div class="about-page animate-fade">
   <div class="home-sections-wrapper">
-    <div class="page-header">
+    <div class="page-header page-header--hero">
       <div class="container">
         <ul class="breadcrumbs">
-          <li><a routerLink="/">Trang Chủ</a></li>
+          <li>
+            <a routerLink="/">
+              <svg width="20" height="19" viewBox="0 0 24 23" fill="currentColor" aria-hidden="true">
+                <path d="M12 1.2.9 11.1a1 1 0 0 0 1.3 1.5l1.3-1.1V21a1.2 1.2 0 0 0 1.2 1.2h5.1v-6.4h4.4v6.4h5.1a1.2 1.2 0 0 0 1.2-1.2v-9.5l1.3 1.1a1 1 0 0 0 1.3-1.5z"/>
+              </svg>
+              <span>Trang Chủ</span>
+            </a>
+          </li>
           <li><a routerLink="/about/gioi-thieu">Giới Thiệu</a></li>
           <li>Mạng Lưới Hoạt Động</li>
         </ul>
-        <h1>Mạng Lưới Hoạt Động</h1>
+        <h2>Mạng Lưới Hoạt Động</h2>
       </div>
     </div>
 
     <!-- Map Component -->
     <app-company-network></app-company-network>
+
+    <!-- Hệ thống Chi nhánh -->
+    <section id="he-thong-chi-nhanh" class="section-padding bg-white branches-section">
+      <div class="container">
+        <div class="text-center section-header mb-5">
+          <span class="sub-title-orange">HỆ THỐNG CHI NHÁNH</span>
+          <h2 class="section-main-title">Chi Nhánh Đăng Ký Hoạt Động Chính Thức</h2>
+          <div class="title-underline"></div>
+          <p class="section-sub mt-3">Các Chi nhánh được Sở Kế hoạch và Đầu tư tỉnh/thành phố cấp Giấy chứng nhận đăng ký hoạt động độc lập</p>
+        </div>
+
+        <div class="branches-grid-2">
+          @for (branch of branches; track branch.code) {
+          <div class="branch-detail-card">
+            <div class="branch-card-header">
+              <span class="branch-badge">{{ branch.badge }}</span>
+              <h3>{{ branch.title }}</h3>
+            </div>
+            <div class="branch-card-body">
+              <div class="info-row">
+                <div class="oii-icon icon-location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div class="info-content">
+                  <strong>Địa chỉ chi nhánh:</strong>
+                  <p>{{ branch.address }}</p>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="oii-icon icon-code">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                  </svg>
+                </div>
+                <div class="info-content">
+                  <strong>Mã số chi nhánh:</strong>
+                  <p>{{ branch.code }}</p>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="oii-icon icon-user">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </div>
+                <div class="info-content">
+                  <strong>Người đứng đầu chi nhánh:</strong>
+                  <p>{{ branch.head }}</p>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="oii-icon icon-phone">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                <div class="info-content">
+                  <strong>Hotline hỗ trợ:</strong>
+                  <p><a [href]="'tel:' + branch.phoneHref" class="phone-link">{{ branch.phoneDisplay }}</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Hệ thống Văn phòng đại diện -->
+    <section id="van-phong-dai-dien" class="section-padding bg-light offices-section">
+      <div class="container">
+        <div class="text-center section-header mb-5">
+          <span class="sub-title-orange">HỆ THỐNG VĂN PHÒNG ĐẠI DIỆN</span>
+          <h2 class="section-main-title">Văn Phòng Đại Diện Được Cấp Phép</h2>
+          <div class="title-underline"></div>
+          <p class="section-sub mt-3">Được chứng nhận đăng ký hoạt động chính thức bởi Sở Kế hoạch và Đầu tư các tỉnh/thành phố</p>
+        </div>
+
+        <div class="offices-grid-3">
+          @for (office of representativeOffices; track office.code) {
+          <div class="office-detail-card">
+            <div class="office-card-header">
+              <span class="office-tag">{{ office.tag }}</span>
+              <h3>{{ office.title }}</h3>
+            </div>
+            <div class="office-card-body">
+              <div class="office-info-item">
+                <div class="oii-icon icon-location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div class="oii-text">
+                  <strong>Địa chỉ:</strong>
+                  <span>{{ office.address }}</span>
+                </div>
+              </div>
+              <div class="office-info-item">
+                <div class="oii-icon icon-code">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                  </svg>
+                </div>
+                <div class="oii-text">
+                  <strong>Mã số VPĐD:</strong>
+                  <span>{{ office.code }}</span>
+                </div>
+              </div>
+              <div class="office-info-item">
+                <div class="oii-icon icon-user">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </div>
+                <div class="oii-text">
+                  <strong>Trưởng VPĐD:</strong>
+                  <span>{{ office.head }}</span>
+                </div>
+              </div>
+              <div class="office-info-item">
+                <div class="oii-icon icon-phone">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <div class="oii-text">
+                  <strong>Hotline hỗ trợ:</strong>
+                  <span><a [href]="'tel:' + office.phoneHref" class="phone-link">{{ office.phoneDisplay }}</a></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </section>
   </div>
 </div>

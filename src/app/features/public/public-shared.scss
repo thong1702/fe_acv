@@ -62,6 +62,11 @@
   /* Content above repeating watermark */
 }
 
+/* An open location dropdown (company network) must stay above the next section. */
+.home-sections-wrapper > :has(.location-select-wrapper.open) {
+  z-index: 3;
+}
+
 /* ===== COMMON HELPER CLASSES ===== */
 .section-padding {
   padding: 36px 0;
@@ -75,50 +80,50 @@
 .sub-title-orange {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  font-family: var(--font-primary);
   font-size: 0.78rem;
   font-weight: 700;
   color: #1e3a8a;
-  background: rgba(30, 58, 138, 0.07);
-  border: 1px solid rgba(30, 58, 138, 0.15);
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
   padding: 6px 18px;
   border-radius: 20px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   margin-bottom: 12px;
   box-shadow: 0 2px 8px rgba(30, 58, 138, 0.05);
-
-  &[data-icon]::before {
-    content: attr(data-icon);
-    font-size: 0.95rem;
-    line-height: 1;
-  }
-
-  &:not([data-icon])::before {
-    content: '✨';
-    font-size: 0.85rem;
-  }
 }
 
 .section-header {
   max-width: 900px;
   margin: 0 auto 24px;
   text-align: center;
+}
 
-  h2, .section-main-title {
-    font-size: 1.85rem;
-    font-weight: 800;
-    color: #0f172a;
-    margin-bottom: 6px;
-    white-space: nowrap;
+.section-header h2,
+.section-header .section-main-title,
+.flex-between h2 {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+  margin-bottom: 6px;
 
-    @media (max-width: 991px) {
-      white-space: normal;
-      font-size: 1.5rem;
-    }
-    @media (max-width: 576px) {
-      font-size: 1.25rem;
-    }
+  @media (max-width: 991px) {
+    font-size: 1.5rem;
+  }
+  @media (max-width: 576px) {
+    font-size: 1.25rem;
+  }
+}
+
+.section-header h2,
+.section-header .section-main-title {
+  white-space: nowrap;
+
+  @media (max-width: 991px) {
+    white-space: normal;
   }
 }
 
@@ -136,9 +141,6 @@
 }
 
 .flex-between h2 {
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: #0f172a;
   margin-bottom: 4px;
 }
 
@@ -176,10 +178,20 @@
 /* ===== HERO BANNER ===== */
 .hero-section {
   position: relative;
-  background: radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.18), transparent 18%), radial-gradient(circle at 82% 20%, rgba(199, 230, 255, 0.14), transparent 20%), linear-gradient(180deg, #3f8fdf 0%, #337ccf 42%, #2867b8 100%);
+  /* Same photo as the inner-page headers (ACV building), darkened on the left behind the text */
+  background:
+    linear-gradient(90deg, rgba(4, 36, 104, 0.62) 0%, rgba(4, 36, 104, 0.34) 42%, rgba(4, 36, 104, 0) 70%),
+    url('/page-header-bg.webp') right center / cover no-repeat #0b3f93;
   color: white;
   padding: 130px 0 110px;
   overflow: hidden;
+
+  /* Narrower screens: the title runs over the building, so darken the whole photo more */
+  @media (max-width: 1199px) {
+    background:
+      linear-gradient(90deg, rgba(4, 36, 104, 0.78) 0%, rgba(4, 36, 104, 0.5) 70%, rgba(4, 36, 104, 0.3) 100%),
+      url('/page-header-bg.webp') 72% center / cover no-repeat #0b3f93;
+  }
 }
 
 .hero-overlay {
@@ -288,8 +300,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 8px #4ade80;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
   animation: blink-d 2s ease-in-out infinite;
 }
 
@@ -867,6 +879,7 @@
   padding: 80px 0;
   background: linear-gradient(135deg, #eef5ff 0%, #e0edff 50%, #eef5ff 100%);
   overflow: hidden;
+  overflow: clip visible; // clip sideways only, so the location dropdown can open past the bottom edge
 
   .network-grid {
     display: grid;
@@ -940,14 +953,23 @@
       filter: drop-shadow(0 2px 6px rgba(2, 132, 199, 0.45));
       transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 
+      /* Footer map-pin icon: white body, sky-blue outline and dot. */
       .pin-svg {
         display: block;
-        width: 14px;
-        height: 17px;
+        width: 22px;
+        height: 22px;
+        stroke: #38bdf8;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: stroke 0.3s ease;
 
         .pin-path {
-          fill: #0284c7;
-          transition: fill 0.3s ease;
+          fill: #ffffff;
+        }
+
+        .pin-dot {
+          fill: none;
         }
       }
     }
@@ -960,7 +982,7 @@
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: rgba(2, 132, 199, 0.35);
+      background: rgba(56, 189, 248, 0.35);
       animation: mapPinPulse 2s infinite;
       z-index: 1;
     }
@@ -993,15 +1015,15 @@
     &.active {
       .pin-icon-wrap {
         transform: translateY(-6px) scale(1.25);
-        filter: drop-shadow(0 6px 14px rgba(234, 88, 12, 0.6));
+        filter: drop-shadow(0 6px 14px rgba(220, 38, 38, 0.45));
 
-        .pin-svg .pin-path {
-          fill: #ea580c;
+        .pin-svg {
+          stroke: #dc2626;
         }
       }
 
       .pin-pulse {
-        background: rgba(234, 88, 12, 0.4);
+        background: rgba(220, 38, 38, 0.35);
       }
     }
 
@@ -1009,8 +1031,8 @@
       .pin-icon-wrap {
         transform: translateY(-3px) scale(1.1);
 
-        .pin-svg .pin-path {
-          fill: #0369a1;
+        .pin-svg {
+          stroke: #0284c7;
         }
       }
     }
@@ -1061,35 +1083,104 @@
       max-width: 380px;
       margin-bottom: 24px;
 
+      z-index: 20;
+
       .location-select {
+        display: flex;
+        align-items: center;
+        gap: 10px;
         width: 100%;
-        appearance: none;
         background: #ffffff;
         border: 1px solid #cbd5e1;
         border-radius: 25px;
-        padding: 12px 40px 12px 20px;
+        padding: 12px 44px 12px 18px;
+        font: inherit;
         font-size: 0.92rem;
         font-weight: 600;
         color: #1e293b;
+        text-align: left;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
         cursor: pointer;
         outline: none;
         transition: all 0.3s ease;
 
-        &:focus, &:hover {
+        &:focus-visible, &:hover {
           border-color: #0284c7;
           box-shadow: 0 6px 16px rgba(2, 132, 199, 0.15);
         }
+      }
+
+      .location-select-text {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      /* Same outline pin as the footer contact list. */
+      .location-pin {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        color: #38bdf8;
       }
 
       .select-arrow {
         position: absolute;
         right: 18px;
         top: 50%;
+        width: 16px;
+        height: 16px;
         transform: translateY(-50%);
         color: #64748b;
-        font-weight: bold;
         pointer-events: none;
+        transition: transform 0.2s ease;
+      }
+
+      &.open .select-arrow {
+        transform: translateY(-50%) rotate(180deg);
+      }
+
+      .location-select-list {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        min-width: 100%;
+        width: max-content;
+        max-width: calc(100vw - 32px);
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+
+        @media (max-width: 576px) {
+          width: 100%;
+        }
+
+        li {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 9px 12px;
+          border-radius: 10px;
+          font-size: 0.9rem;
+          font-weight: 500;
+          color: #1e293b;
+          cursor: pointer;
+
+          &.active {
+            background: #f0f7ff;
+          }
+
+          &.selected {
+            font-weight: 700;
+            color: #1e3a8a;
+          }
+        }
       }
     }
 
@@ -1112,6 +1203,12 @@
       font-size: 1.1rem;
       font-weight: 700;
       display: flex;
+
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+
       align-items: center;
       justify-content: center;
       cursor: pointer;
@@ -1142,7 +1239,11 @@
         margin-bottom: 8px;
 
         .oac-badge-icon {
-          font-size: 1.3rem;
+          width: 20px;
+          height: 20px;
+          color: #38bdf8;
+          stroke-width: 2.2;
+          flex-shrink: 0;
         }
 
         .oac-city-name {
@@ -1237,32 +1338,12 @@
   }
 }
 
-.sub-title-orange {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #1e3a8a;
-  background: rgba(30, 58, 138, 0.07);
-  border: 1px solid rgba(30, 58, 138, 0.15);
-  padding: 6px 18px;
-  border-radius: 20px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.05);
-
-  &::before {
-    content: '✨';
-    font-size: 0.85rem;
-  }
-}
-
 .section-main-title {
-  font-size: 2.2rem;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
   font-weight: 800;
   color: #0f172a;
+  line-height: 1.25;
   margin-bottom: 14px;
 }
 
@@ -1310,21 +1391,31 @@
   padding: 38px 30px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
   border: 1px solid #f1f5f9;
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
   z-index: 1;
 
-  // Viền trên gradient accent
+  // Viền trên gradient accent: a full-size layer with the card's radius, so the
+  // bar follows the rounded corners without clipping the card itself.
   &::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+    inset: 0;
+    border-radius: 19px;
+    background: linear-gradient(90deg, #1e3a8a, #3b82f6) top / 100% 4px no-repeat;
     opacity: 0;
     transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  // Keeps the pointer over the card while it is lifted, so hovering near the
+  // bottom edge does not drop and regain hover in a loop.
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 0;
   }
 
   &:hover {
@@ -1336,10 +1427,17 @@
       opacity: 1;
     }
 
+    &::after {
+      height: 10px;
+    }
+
     .expertise-icon {
-      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-      transform: scale(1.08);
+      transform: scale(1.06);
       box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+
+      &::before {
+        opacity: 1;
+      }
 
       svg {
         stroke: #ffffff;
@@ -1351,7 +1449,10 @@
     }
   }
 
+  // The tile keeps its light background; the navy gradient fades in on top of
+  // it, so the tile never flashes white while the icon colour changes.
   .expertise-icon {
+    position: relative;
     width: 60px;
     height: 60px;
     background: #eff6ff;
@@ -1360,9 +1461,20 @@
     align-items: center;
     justify-content: center;
     margin-bottom: 24px;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
 
     svg {
+      position: relative;
       transition: stroke 0.3s ease;
     }
   }
@@ -2080,6 +2192,107 @@
   color: rgba(255, 255, 255, 0.5);
 }
 
+/* Hero variant of the public page header (About page design): photo background with the ACV
+   building and a large title on a plain rectangular band. */
+.page-header.page-header--hero {
+  position: relative;
+  overflow: hidden;
+  padding: 76px 0 90px;
+  background:
+    linear-gradient(90deg, rgba(4, 36, 104, 0.5) 0%, rgba(4, 36, 104, 0.22) 38%, rgba(4, 36, 104, 0) 62%),
+    url('/page-header-bg.webp') right 34% / cover no-repeat #0b3f93;
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .breadcrumbs {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 16px;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.92);
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    li:not(:last-child)::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      margin-left: 16px;
+      border-top: 1.6px solid rgba(255, 255, 255, 0.85);
+      border-right: 1.6px solid rgba(255, 255, 255, 0.85);
+      transform: rotate(45deg);
+    }
+  }
+
+  h1,
+  h2 {
+    margin: 22px 0 0;
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 20, 70, 0.25);
+  }
+
+  @media (max-width: 1199px) {
+    h1,
+    h2 {
+      font-size: 46px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 48px 0 56px;
+    background:
+      linear-gradient(90deg, rgba(4, 36, 104, 0.72) 0%, rgba(4, 36, 104, 0.4) 70%, rgba(4, 36, 104, 0.2) 100%),
+      url('/page-header-bg.webp') 72% 30% / cover no-repeat #0b3f93;
+
+    h1,
+    h2 {
+      margin-top: 18px;
+      font-size: 36px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    padding: 36px 0 44px;
+
+    .breadcrumbs {
+      font-size: 14px;
+      gap: 6px 10px;
+
+      li:not(:last-child)::after {
+        margin-left: 10px;
+      }
+    }
+
+    h1,
+    h2 {
+      font-size: 30px;
+    }
+  }
+}
+
 /* ===== LIST LAYOUT (POSTS) ===== */
 .list-layout {
   display: grid;
@@ -2123,7 +2336,15 @@
 }
 
 .search-box .search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0 16px;
+
+  .search-btn-icon {
+    width: 18px;
+    height: 18px;
+  }
 }
 
 .categories-filter h3 {
@@ -2345,6 +2566,11 @@
   font-size: 1.1rem;
   flex-shrink: 0;
   box-shadow: 0 4px 12px rgba(43, 95, 151, 0.2);
+
+  .modal-icon-svg {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 .close-btn {
@@ -2429,13 +2655,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #f0fdf4;
-  color: #16a34a;
+  background: #eff6ff;
+  color: #1e3a8a;
   cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover {
-    background: #16a34a;
+    background: #1e3a8a;
     color: white;
     transform: none;
   }
@@ -2461,8 +2687,14 @@
 }
 
 .no-preview-icon {
-  font-size: 4rem;
   margin-bottom: 20px;
+  color: #1e3a8a;
+
+  .no-preview-svg {
+    width: 64px;
+    height: 64px;
+    stroke-width: 1.6;
+  }
 }
 
 .no-preview-container h4 {

@@ -1,12 +1,19 @@
     <div class="document-list-page animate-fade">
       <div class="home-sections-wrapper">
-        <div class="page-header">
+        <div class="page-header page-header--hero">
           <div class="container">
             <ul class="breadcrumbs">
-              <li><a href="/">Trang Chủ</a></li>
+              <li>
+                <a href="/">
+                  <svg width="20" height="19" viewBox="0 0 24 23" fill="currentColor" aria-hidden="true">
+                    <path d="M12 1.2.9 11.1a1 1 0 0 0 1.3 1.5l1.3-1.1V21a1.2 1.2 0 0 0 1.2 1.2h5.1v-6.4h4.4v6.4h5.1a1.2 1.2 0 0 0 1.2-1.2v-9.5l1.3 1.1a1 1 0 0 0 1.3-1.5z"/>
+                  </svg>
+                  <span>Trang Chủ</span>
+                </a>
+              </li>
               <li>Văn Bản Pháp Luật</li>
             </ul>
-            <h1>Hệ Thống Văn Bản Pháp Luật</h1>
+            <h2>Hệ Thống Văn Bản Pháp Luật</h2>
           </div>
         </div>
         <div class="container section-padding">
@@ -19,7 +26,7 @@
                 placeholder="Tìm kiếm theo tiêu đề hoặc số hiệu..."
                 [(ngModel)]="searchQuery"
                 (keyup.enter)="onSearch()">
-              <button class="btn btn-primary search-btn" (click)="onSearch()">🔍</button>
+              <button class="btn btn-primary search-btn" (click)="onSearch()" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="search-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
             </div>
           </div>
 
@@ -92,7 +99,7 @@
         <div class="modal-header">
           <div class="modal-title-group">
             <div class="modal-icon">
-              @if (previewDocType === 'PDF') { 📑 } @else { 📝 }
+              <svg class="modal-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             </div>
             <h3>Xem Trước: {{ previewDocTitle }}</h3>
           </div>
@@ -120,9 +127,9 @@
           <ng-template #noPreview>
             <div class="no-preview-container">
               <div class="no-preview-icon">
-                @if (previewDocType === 'DOC') { 📝 }
-                @else if (previewDocType === 'XLS' || previewDocType === 'XLSX') { 📊 }
-                @else { 📁 }
+                @if (previewDocType === 'DOC') { <svg class="no-preview-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> }
+                @else if (previewDocType === 'XLS' || previewDocType === 'XLSX') { <svg class="no-preview-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="12" y1="11" x2="12" y2="19"/></svg> }
+                @else { <svg class="no-preview-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> }
               </div>
               @if (previewDocType === 'DOC') {
                 <h4>Không hỗ trợ xem trực tuyến định dạng Word cũ (.DOC)</h4>

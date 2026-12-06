@@ -13,11 +13,12 @@ import { environment } from '../../../core/constants/environment';
 import { CountUpDirective } from '../../../shared/directives/count-up.directive';
 import { CompanyHistoryComponent } from '../../../shared/components/company-history/company-history.component';
 import { CompanyNetworkComponent } from '../../../shared/components/company-network/company-network.component';
+import { CompanyPartnersComponent } from '../../../shared/components/company-partners/company-partners.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, CountUpDirective, CompanyHistoryComponent, CompanyNetworkComponent],
+  imports: [CommonModule, RouterModule, CountUpDirective, CompanyHistoryComponent, CompanyNetworkComponent, CompanyPartnersComponent],
   templateUrl: './home.component.html'
 })
 export class HomeComponent implements OnInit {

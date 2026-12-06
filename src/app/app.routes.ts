@@ -30,11 +30,17 @@ export const routes: Routes = [
           },
           {
             path: 'chi-nhanh',
-            loadComponent: () => import('./features/public/about/about-branches.component').then(m => m.AboutBranchesComponent)
+            redirectTo: 'mang-luoi',
+            pathMatch: 'full'
           },
           {
             path: 'van-phong-dai-dien',
-            loadComponent: () => import('./features/public/about/about-offices.component').then(m => m.AboutOfficesComponent)
+            redirectTo: 'mang-luoi',
+            pathMatch: 'full'
+          },
+          {
+            path: 'doi-tac-khach-hang',
+            loadComponent: () => import('./features/public/about/about-partners.component').then(m => m.AboutPartnersComponent)
           }
         ]
       },
